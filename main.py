@@ -1,7 +1,10 @@
-def welcome_message():
-    return "welcome this is day1"
+def total(price: int, quantity: int) -> int:
+    return price * quantity
+
+
 def main():
-    print(f"{welcome_message()}")
+    print(f"{total(100, 3)}")
+
 
 if __name__ == "__main__":
     main()
