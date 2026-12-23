@@ -11,6 +11,7 @@ dependencies = [
     "httpx>=0.29.0",
     "pydantic>=2.14.4",
     "requests>=2.34.2",
+    "respx>=0.23.1",
 ]
 
 [project.scripts]
@@ -24,6 +25,9 @@ build-backend = "uv_build"
 dev = [
     "mypy>=2.5.0",
     "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
     "ruff>=0.17.8",
 ]
 
@@ -40,3 +44,8 @@ quote-style = "double"
 python_version = "3.11"
 check_untyped_defs = true
 warn_return_any = true
+
+[tool.pytest.ini_options]
+test_paths = ["tests"]
+asyncio_mode = "auto" 
+markars = ["slow:marks tests that take long time to run"]
